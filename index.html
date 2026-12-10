@@ -77,7 +77,7 @@
   content: '';
   position: absolute;
   top: 0; left: 0; width: 4px; height: 100%;
-  background: var(--accent); /* 左側にアクセントカラーのラインを入れる */
+  background: var(--accent);
 }
 
 /* キャラクター画像 */
@@ -118,7 +118,6 @@
   color: var(--text-dim);
   line-height: 1.6;
 }
-
 </style>
 </head>
 <body>
@@ -150,7 +149,7 @@
           <span class="read-btn">READ</span>
         </div>
       </div>
-    </a>  
+    </a>
     <a href="novel2.html" class="work-card">
       <img src="samne2.JPG" alt="#2 純度で隣国との力関係を書き換える" class="work-thumb">
       <div class="work-body">
@@ -165,68 +164,71 @@
   </div>
 </main>
 
-<section style="padding: 40px 80px; border-top: 1px solid var(--border);">
+<!-- キャラクター紹介枠 -->
+<section style="position: relative; z-index: 10; padding: 40px 80px; border-top: 1px solid var(--border);">
   <div class="section-label">// CHARACTER_REGISTRY</div>
   <div class="section-line"></div>
   
   <div class="char-grid">
     
+    <!-- キャラクター1 -->
     <div class="char-card">
-      <img src="quow.JPG" alt="クオウ" class="char-thumb">
+      <img src="quow.jpg" alt="クオウ" class="char-thumb">
       <div class="char-info">
         <div class="char-code">REGISTRY_NO .01 // PHAROS</div>
         <h3 class="char-name">クオウ</h3>
-        <p class="char-desc">魔術が支配する世界に転生した、元・金属精錬の生産技術者。"純度" の概念を持つ。</p>
+        <p class="char-desc">魔術が支配する世界に転生した生産技術者。"純度" の概念を用い、世界を書き換えるエンジニアリングを試みる青年。</p>
       </div>
     </div>
 
-   <div class="char-card">
-      <img src="licia.jpg" alt="リシア" class="char-thumb">
-      <div class="char-info">
-        <div class="char-code">REGISTRY_NO .02 // PHAROS</div>
-        <h3 class="char-name">リシア</h3>
-        <p class="char-desc">ファロスアカデミーの落ちこぼれ。同級のクオウに懐いている。能力は未知数。</p>
-      </div>
-    </div>
-
+    <!-- キャラクター2 -->
     <div class="char-card">
-      <img src="el.jpg" alt="エル" class="char-thumb">
+      <img src="yokoya.jpg" alt="ヨコヤ" class="char-thumb">
       <div class="char-info">
-        <div class="char-code">REGISTRY_NO .03 // PHAROS</div>
-        <h3 class="char-name">エル</h3>
-        <p class="char-desc">ファロスアカデミーの特進クラス。四大元素全てを使える "エレメンタルマスター"。</p>
-      </div>
-    </div>
-    
-    <div class="char-card">
-      <img src="yokoya.JPG" alt="ヨコヤ" class="char-thumb">
-      <div class="char-info">
-        <div class="char-code">REGISTRY_NO .04 // LAPIS</div>
+        <div class="char-code">REGISTRY_NO .02 // LAPIS</div>
         <h3 class="char-name">ヨコヤ</h3>
-        <p class="char-desc">ラピス学術院所属。相手の魔術を発現すらさせない、未知の魔術体系を持つ。"エレメンタルロード"。</p>
+        <p class="char-desc">ラピス陣営に所属。冷徹かつ不敵に任務を遂行する男。相手の魔術を発現すらさせない異才を放つ。</p>
       </div>
     </div>
 
   </div>
 </section>
-<section style="padding: 40px 80px; border-top: 1px solid var(--border);">
+
+<section style="position: relative; z-index: 10; padding: 40px 80px; border-top: 1px solid var(--border);">
   <div class="section-label">// CONTACT_SYSTEM</div>
   <div style="margin-top: 20px;">
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSccxssg9-U8XS82XSZvD6xG-8kG8e_tNryQ-GOYVPLW--BX-A/viewform?usp=publish-editor" target="_blank" class="read-btn" style="text-decoration: none; font-size: 14px;">
       CONTACT / 感想・お問い合わせはこちら ▶
     </a>
   </div>
-</section>  
+</section>
 
 <footer>
   <div class="footer-eq">lim(x→∞) stories = ∞</div>
   <div class="footer-copy">© ラピス工房 — ALL RIGHTS RESERVED</div>
 </footer>
-       
+
 <script>
-  const formulas = ['e^(iπ) + 1 = 0','∫₋∞^∞ e^(-x²) dx = √π','F = ma','PV = nRT','ds² = -c²dt² + dx²','Gμν = 8πTμν','∇×B = μ₀J','H = -∑ pᵢ log pᵢ','det(A-λI) = 0','ΔxΔp ≥ ℏ/2','E = hν','L = T - V','ζ(s) = ∑ n^(-s)','φ = (1+√5)/2'];
+  const formulas = [
+    'e^(iπ) + 1 = 0',
+    '∫₋∞^∞ e^(-x²) dx = √π',
+    'F = ma',
+    'PV = nRT',
+    'ds² = -c²dt² + dx²',
+    'Gμν = 8πTμν',
+    '∇×B = μ₀(J + ε₀ ∂E/∂t)',
+    'dB = (μ₀/4π)(I dl × r̂)/r²',
+    'dθᵢ/dt = ωᵢ + (K/N)∑ sin(θⱼ - θᵢ - α)',
+    'H = -∑ pᵢ log pᵢ',
+    'det(A-λI) = 0',
+    'ΔxΔp ≥ ℏ/2',
+    'E = hν',
+    'L = T - V',
+    'ζ(s) = ∑ n^(-s)',
+    'φ = (1+√5)/2'
+  ];
   const bg = document.getElementById('formulaBg');
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < 28; i++) {
     const s = document.createElement('span');
     s.textContent = formulas[Math.floor(Math.random() * formulas.length)];
     s.style.left = Math.random() * 100 + '%';
