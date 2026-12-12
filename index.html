@@ -103,6 +103,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
+    min-height: 40px;
     border-top: 1px solid var(--border);
     background: var(--bg2);
   }
@@ -111,18 +113,21 @@
     font-size: 11px;
     color: var(--text);
     letter-spacing: 2px;
+    white-space: nowrap;
   }
   .book-link-tag {
     font-family: 'Share Tech Mono', monospace;
     font-size: 10px;
     color: var(--accent);
     letter-spacing: 1px;
+    white-space: nowrap;
   }
   .book-paid-tag {
     font-family: 'Noto Serif JP', serif;
     font-size: 10px;
     color: var(--accent2);
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
   }
   .book-title {
     padding: 12px 14px 16px;
@@ -179,6 +184,11 @@
     main { padding: 40px 24px; }
     .intro-box { padding: 24px 20px; font-size: 13px; }
     .intro-catch { font-size: 15px; }
+    .books-grid, .books-grid-5 { gap: 12px; }
+    .book-footer { padding: 10px 10px; min-height: 36px; }
+    .book-vol { font-size: 10px; letter-spacing: 1px; }
+    .book-link-tag, .book-paid-tag { font-size: 9px; letter-spacing: 0; }
+    .book-title { padding: 10px 10px 14px; font-size: 11px; line-height: 1.65; }
     footer { padding: 30px 24px; flex-direction: column; gap: 10px; }
   }
 </style>
@@ -228,6 +238,7 @@
           <span class="book-vol">CHAPTER 01</span>
           <span class="book-link-tag">PIXIV →</span>
         </div>
+        <div class="book-title">魔術を日常とする転生先異世界で、元技術者が精錬と材料工学で魔術を打ち破る第1章</div>
       </a>
 
       <!-- 第2章 -->
@@ -239,6 +250,7 @@
           <span class="book-vol">CHAPTER 02</span>
           <span class="book-link-tag">PIXIV →</span>
         </div>
+        <div class="book-title">「万物の源はオレだ――」魔術を発現させない青年は、どこかクオウに似ていて――同類でありながら正反対な道を歩んだ男たちの理論が交錯する第2章</div>
       </a>
 
       <!-- 第3章 -->
@@ -250,6 +262,7 @@
           <span class="book-vol">CHAPTER 03</span>
           <span class="book-link-tag">PIXIV →</span>
         </div>
+        <div class="book-title">一度入国すれば二度と戻れぬ宗教孤立国家『クナ・ハギオス』。<br>そこで目にしたのは、聖母の「奇跡」と、それに盲目的に縋る民衆の異様な多幸感だった。ヒトの生死の救済を問う第3章</div>
       </a>
 
       <!-- 第4章 -->
@@ -261,6 +274,7 @@
           <span class="book-vol">CHAPTER 04</span>
           <span class="book-link-tag">PIXIV →</span>
         </div>
+        <div class="book-title">「連続魔術」「錬金術」――それらを紐解くカギは、原初の遺物が眠る古代遺跡『アルカ・プレロマ』にある？世界の根源の欠片を手に入れる第4章</div>
       </a>
     </div>
   </section>
