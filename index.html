@@ -63,6 +63,27 @@
     letter-spacing: 1.5px;
     white-space: nowrap;
   }
+  .history-link {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(126, 184, 212, 0.5);
+    padding-bottom: 1px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .history-link::after {
+    content: '↗';
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    opacity: 0.85;
+  }
+  .history-link:hover {
+    color: #fff;
+    border-bottom-color: #fff;
+    text-shadow: 0 0 8px rgba(126, 184, 212, 0.6);
+  }
 
   /* 作品イントロダクション */
   .intro-box {
@@ -351,7 +372,7 @@
         </li>
         <li class="history-item">
           <span class="history-date">2026.11.08</span>
-          <span>文学フリマ東京43に出展</span>
+          <span><a href="https://c.bunfree.net/c/tokyo43?s=%E3%83%81%E3%82%BF%E3%83%B3%E5%B7%A5%E6%88%BF&category_id=&floor_id=&order=" target="_blank" rel="noopener noreferrer" class="history-link">文学フリマ東京43</a>に出展</span>
         </li>
       </ul>
     </div>
