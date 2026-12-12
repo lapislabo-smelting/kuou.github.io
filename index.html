@@ -72,10 +72,13 @@
     transition: all 0.3s ease;
     animation: fadeIn 0.6s ease both;
   }
-  .book-card:hover {
+  a.book-card:hover {
     border-color: var(--accent);
     transform: translateY(-4px);
     box-shadow: 0 8px 24px rgba(126, 184, 212, 0.15);
+  }
+  .book-card.no-link {
+    cursor: default;
   }
   .book-cover-wrap {
     width: 100%;
@@ -91,7 +94,7 @@
     display: block;
     transition: transform 0.4s ease, opacity 0.3s ease;
   }
-  .book-card:hover .book-cover {
+  a.book-card:hover .book-cover {
     transform: scale(1.03);
     opacity: 0.9;
   }
@@ -113,6 +116,12 @@
     font-family: 'Share Tech Mono', monospace;
     font-size: 10px;
     color: var(--accent);
+    letter-spacing: 1px;
+  }
+  .book-paid-tag {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 10px;
+    color: var(--accent2);
     letter-spacing: 1px;
   }
   .book-card:nth-child(1) { animation-delay: 0.1s; }
@@ -328,6 +337,39 @@
           <span class="book-link-tag">PIXIV →</span>
         </div>
       </a>
+
+      <!-- 論文02 -->
+      <div class="book-card no-link">
+        <div class="book-cover-wrap" style="background: #fff;">
+          <img src="material_nine_paper_02_v3.jpg" alt="マテリアル・ナイン 学術論文02" class="book-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">PAPER 02</span>
+          <span class="book-paid-tag">有料版同梱予定</span>
+        </div>
+      </div>
+
+      <!-- 論文03 -->
+      <div class="book-card no-link">
+        <div class="book-cover-wrap" style="background: #fff;">
+          <img src="material_nine_paper_03_v1.jpg" alt="マテリアル・ナイン 学術論文03" class="book-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">PAPER 03</span>
+          <span class="book-paid-tag">有料版同梱予定</span>
+        </div>
+      </div>
+
+      <!-- 論文04 -->
+      <div class="book-card no-link">
+        <div class="book-cover-wrap" style="background: #fff;">
+          <img src="material_nine_paper_04_v4.jpg" alt="マテリアル・ナイン 学術論文04" class="book-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">PAPER 04</span>
+          <span class="book-paid-tag">有料版同梱予定</span>
+        </div>
+      </div>
     </div>
   </section>
 
