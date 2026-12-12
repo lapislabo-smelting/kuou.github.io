@@ -49,6 +49,29 @@
     color: var(--accent);
   }
 
+  /* 解読難度ガイド */
+  .difficulty-guide {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 20px 26px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    line-height: 1.95;
+    color: var(--text);
+  }
+  .difficulty-guide-title {
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .difficulty-stars {
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
   /* 書影横並びグリッド（本編・論文4列 / 外伝5列） */
   .books-grid {
     display: grid;
@@ -138,6 +161,13 @@
     background: rgba(5, 8, 11, 0.4);
     flex: 1;
   }
+  .paper-level {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
   .book-card:nth-child(1) { animation-delay: 0.1s; }
   .book-card:nth-child(2) { animation-delay: 0.2s; }
   .book-card:nth-child(3) { animation-delay: 0.3s; }
@@ -184,11 +214,13 @@
     main { padding: 40px 24px; }
     .intro-box { padding: 24px 20px; font-size: 13px; }
     .intro-catch { font-size: 15px; }
+    .difficulty-guide { padding: 16px 16px; font-size: 11.5px; line-height: 1.85; }
     .books-grid, .books-grid-5 { gap: 12px; }
     .book-footer { padding: 10px 10px; min-height: 36px; }
     .book-vol { font-size: 10px; letter-spacing: 1px; }
     .book-link-tag, .book-paid-tag { font-size: 9px; letter-spacing: 0; }
     .book-title { padding: 10px 10px 14px; font-size: 11px; line-height: 1.65; }
+    .paper-level { font-size: 10px; }
     footer { padding: 30px 24px; flex-direction: column; gap: 10px; }
   }
 </style>
@@ -262,7 +294,7 @@
           <span class="book-vol">CHAPTER 03</span>
           <span class="book-link-tag">PIXIV →</span>
         </div>
-        <div class="book-title">一度入国すれば二度と戻れぬ宗教孤立国家『クナ・ハギオス』。<br>そこで目にしたのは、聖母の「奇跡」と、それに盲目的に縋る民衆の異様な多幸感だった。ヒトの生死の救済を問う第3章</div>
+        <div class="book-title">一度入国すれば二度と戻れぬ宗教孤立国家『クナ・ハギオス』。そこで目にしたのは、聖母の「奇跡」と、それに盲目的に縋る民衆の異様な多幸感だった。ヒトの生死の救済を問う第3章</div>
       </a>
 
       <!-- 第4章 -->
@@ -287,169 +319,4 @@
     </div>
     <div class="books-grid-5">
       <!-- 外伝01 -->
-      <a href="https://www.pixiv.net/novel/show.php?id=28895624" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="book-cover-wrap">
-          <img src="material_nine_gaiden01.jpg" alt="マテリアル・ナイン 外伝01" class="book-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">GAIDEN 01</span>
-          <span class="book-link-tag">PIXIV →</span>
-        </div>
-      </a>
-
-      <!-- 外伝02 -->
-      <a href="https://www.pixiv.net/novel/show.php?id=28943252" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="book-cover-wrap">
-          <img src="material_nine_gaiden02.jpg" alt="マテリアル・ナイン 外伝02" class="book-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">GAIDEN 02</span>
-          <span class="book-link-tag">PIXIV →</span>
-        </div>
-      </a>
-
-      <!-- 外伝03 -->
-      <a href="https://www.pixiv.net/novel/show.php?id=29224627" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="book-cover-wrap">
-          <img src="material_nine_gaiden03.jpg" alt="マテリアル・ナイン 外伝03" class="book-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">GAIDEN 03</span>
-          <span class="book-link-tag">PIXIV →</span>
-        </div>
-      </a>
-
-      <!-- 外伝04 -->
-      <a href="https://www.pixiv.net/novel/show.php?id=29425084" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="book-cover-wrap">
-          <img src="material_nine_gaiden04.jpg" alt="マテリアル・ナイン 外伝04" class="book-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">GAIDEN 04</span>
-          <span class="book-link-tag">PIXIV →</span>
-        </div>
-      </a>
-
-      <!-- 外伝05 -->
-      <a href="https://www.pixiv.net/novel/show.php?id=29764650" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="book-cover-wrap">
-          <img src="material_nine_gaiden05.jpg" alt="マテリアル・ナイン 外伝05" class="book-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">GAIDEN 05</span>
-          <span class="book-link-tag">PIXIV →</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- 学術論文 -->
-  <section class="section-block">
-    <div class="section-header">
-      <span class="section-label">学術論文</span>
-      <div class="section-line"></div>
-    </div>
-    <div class="books-grid">
-      <!-- 論文01 -->
-      <a href="https://www.pixiv.net/novel/show.php?id=29676772" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="book-cover-wrap" style="background: #fff;">
-          <img src="material_nine_paper_01_v3.jpg" alt="マテリアル・ナイン 学術論文01" class="book-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">PAPER 01</span>
-          <span class="book-link-tag">PIXIV →</span>
-        </div>
-        <div class="book-title">大気中エーテルを溶媒とする非平衡マナ接着反応の界面破壊力学、および高純度結晶格子（4N）による位相絶縁メカニズムに関する工学的考察</div>
-      </a>
-
-      <!-- 論文02 -->
-      <div class="book-card no-link">
-        <div class="book-cover-wrap" style="background: #fff;">
-          <img src="material_nine_paper_02_v3.jpg" alt="マテリアル・ナイン 学術論文02" class="book-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">PAPER 02</span>
-          <span class="book-paid-tag">有料版同梱予定</span>
-        </div>
-        <div class="book-title">原子熱振動の位相同期による純度7N結晶の魔術拒絶空間（AMF）形成メカニズム、および有機糖類複合圧電キャパシタによる外部マスタークロック同期に関する工学的考察</div>
-      </div>
-
-      <!-- 論文03 -->
-      <div class="book-card no-link">
-        <div class="book-cover-wrap" style="background: #fff;">
-          <img src="material_nine_paper_03_v1.jpg" alt="マテリアル・ナイン 学術論文03" class="book-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">PAPER 03</span>
-          <span class="book-paid-tag">有料版同梱予定</span>
-        </div>
-        <div class="book-title">同軸多層流の断熱スリーブ理論に基づく相反元素多重魔術の相変化（キャビテーション）抑制メカニズム、および収束射出に関する熱流体工学的考察</div>
-      </div>
-
-      <!-- 論文04 -->
-      <div class="book-card no-link">
-        <div class="book-cover-wrap" style="background: #fff;">
-          <img src="material_nine_paper_04_v4.jpg" alt="マテリアル・ナイン 学術論文04" class="book-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">PAPER 04</span>
-          <span class="book-paid-tag">有料版同梱予定</span>
-        </div>
-        <div class="book-title">自由電子ポテンシャル制御による魔術障壁の高圧バイパス通電理論、ならびに大気電子渦電流による空間磁場形成と生体インフォース磁場反転高速移動に関する電磁気学的考察</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 問い合わせ -->
-  <section class="section-block">
-    <div class="section-header">
-      <span class="section-label">問い合わせ</span>
-      <div class="section-line"></div>
-    </div>
-    <div>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSccxssg9-U8XS82XSZvD6xG-8kG8e_tNryQ-GOYVPLW--BX-A/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="contact-link">
-        感想・お問い合わせはこちら ▶
-      </a>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="footer-eq">lim(x→∞) stories = ∞</div>
-  <div class="footer-copy">© チタン工房 — ALL RIGHTS RESERVED</div>
-</footer>
-
-<script>
-  const formulas = [
-    'e^(iπ) + 1 = 0',
-    '∫₋∞^∞ e^(-x²) dx = √π',
-    'F = ma',
-    'PV = nRT',
-    'ds² = -c²dt² + dx²',
-    'Gμν = 8πTμν',
-    '∇×B = μ₀(J + ε₀ ∂E/∂t)',
-    'dB = (μ₀/4π)(I dl × r̂)/r²',
-    'dθᵢ/dt = ωᵢ + (K/N)∑ sin(θⱼ - θᵢ - α)',
-    'H = -∑ pᵢ log pᵢ',
-    'det(A-λI) = 0',
-    'ΔxΔp ≥ ℏ/2',
-    'E = hν',
-    'L = T - V',
-    'ζ(s) = ∑ n^(-s)',
-    'φ = (1+√5)/2'
-  ];
-  const bg = document.getElementById('formulaBg');
-  for (let i = 0; i < 28; i++) {
-    const s = document.createElement('span');
-    s.textContent = formulas[Math.floor(Math.random() * formulas.length)];
-    s.style.left = Math.random() * 100 + '%';
-    s.style.top = Math.random() * 100 + '%';
-    s.style.animationDuration = (20 + Math.random() * 30) + 's';
-    s.style.animationDelay = (-Math.random() * 30) + 's';
-    s.style.opacity = (0.2 + Math.random() * 0.4).toString();
-    s.style.fontSize = (9 + Math.random() * 5) + 'px';
-    bg.appendChild(s);
-  }
-</script>
-</body>
-</html>
+      <a
