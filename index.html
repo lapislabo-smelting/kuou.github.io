@@ -49,11 +49,16 @@
     color: var(--accent);
   }
 
-  /* 書影4列横並びグリッド */
+  /* 書影横並びグリッド（本編4列・外伝5列） */
   .books-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
+  }
+  .books-grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
   }
   .book-card {
     background: var(--bg2);
@@ -114,6 +119,7 @@
   .book-card:nth-child(2) { animation-delay: 0.2s; }
   .book-card:nth-child(3) { animation-delay: 0.3s; }
   .book-card:nth-child(4) { animation-delay: 0.4s; }
+  .book-card:nth-child(5) { animation-delay: 0.5s; }
 
   .read-btn { margin-left: auto; font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 2px; display: flex; align-items: center; gap: 8px; }
   footer { position: relative; z-index: 10; padding: 40px 80px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
@@ -123,8 +129,11 @@
   .scanline { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(transparent, rgba(126,184,212,0.04), transparent); animation: scanline 8s linear infinite; pointer-events: none; z-index: 100; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
   
+  @media (max-width: 1100px) {
+    .books-grid-5 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  }
   @media (max-width: 900px) {
-    .books-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .books-grid, .books-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   }
   @media (max-width: 768px) {
     header { padding: 40px 24px 30px; }
@@ -213,6 +222,70 @@
         </div>
         <div class="book-footer">
           <span class="book-vol">CHAPTER 04</span>
+          <span class="book-link-tag">PIXIV →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 外伝 -->
+  <section class="section-block">
+    <div class="section-header">
+      <span class="section-label">外伝</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="books-grid-5">
+      <!-- 外伝01 -->
+      <a href="https://www.pixiv.net/novel/show.php?id=28895624" target="_blank" rel="noopener noreferrer" class="book-card">
+        <div class="book-cover-wrap">
+          <img src="material_nine_gaiden01.jpg" alt="マテリアル・ナイン 外伝01" class="book-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">GAIDEN 01</span>
+          <span class="book-link-tag">PIXIV →</span>
+        </div>
+      </a>
+
+      <!-- 外伝02 -->
+      <a href="https://www.pixiv.net/novel/show.php?id=28943252" target="_blank" rel="noopener noreferrer" class="book-card">
+        <div class="book-cover-wrap">
+          <img src="material_nine_gaiden02.jpg" alt="マテリアル・ナイン 外伝02" class="book-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">GAIDEN 02</span>
+          <span class="book-link-tag">PIXIV →</span>
+        </div>
+      </a>
+
+      <!-- 外伝03 -->
+      <a href="https://www.pixiv.net/novel/show.php?id=29224627" target="_blank" rel="noopener noreferrer" class="book-card">
+        <div class="book-cover-wrap">
+          <img src="material_nine_gaiden03.jpg" alt="マテリアル・ナイン 外伝03" class="book-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">GAIDEN 03</span>
+          <span class="book-link-tag">PIXIV →</span>
+        </div>
+      </a>
+
+      <!-- 外伝04 -->
+      <a href="https://www.pixiv.net/novel/show.php?id=29425084" target="_blank" rel="noopener noreferrer" class="book-card">
+        <div class="book-cover-wrap">
+          <img src="material_nine_gaiden04.jpg" alt="マテリアル・ナイン 外伝04" class="book-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">GAIDEN 04</span>
+          <span class="book-link-tag">PIXIV →</span>
+        </div>
+      </a>
+
+      <!-- 外伝05 -->
+      <a href="https://www.pixiv.net/novel/show.php?id=29764650" target="_blank" rel="noopener noreferrer" class="book-card">
+        <div class="book-cover-wrap">
+          <img src="material_nine_gaiden05.jpg" alt="マテリアル・ナイン 外伝05" class="book-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">GAIDEN 05</span>
           <span class="book-link-tag">PIXIV →</span>
         </div>
       </a>
