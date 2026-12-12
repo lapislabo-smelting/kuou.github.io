@@ -49,7 +49,7 @@
     color: var(--accent);
   }
 
-  /* 書影横並びグリッド（本編4列・外伝5列） */
+  /* 書影横並びグリッド（本編・論文4列 / 外伝5列） */
   .books-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -121,7 +121,26 @@
   .book-card:nth-child(4) { animation-delay: 0.4s; }
   .book-card:nth-child(5) { animation-delay: 0.5s; }
 
-  .read-btn { margin-left: auto; font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--accent); letter-spacing: 2px; display: flex; align-items: center; gap: 8px; }
+  /* 問い合わせリンク */
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    background: rgba(126, 184, 212, 0.08);
+    transform: translateY(-2px);
+  }
+
   footer { position: relative; z-index: 10; padding: 40px 80px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
   .footer-eq { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--text-mute); }
   .footer-copy { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--text-mute); letter-spacing: 2px; }
@@ -291,16 +310,40 @@
       </a>
     </div>
   </section>
-</main>
 
-<section style="position: relative; z-index: 10; padding: 40px 80px; border-top: 1px solid var(--border);">
-  <div class="section-label">// CONTACT_SYSTEM</div>
-  <div style="margin-top: 20px;">
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSccxssg9-U8XS82XSZvD6xG-8kG8e_tNryQ-GOYVPLW--BX-A/viewform?usp=publish-editor" target="_blank" class="read-btn" style="text-decoration: none; font-size: 14px;">
-      CONTACT / 感想・お問い合わせはこちら ▶
-    </a>
-  </div>
-</section>
+  <!-- 学術論文 -->
+  <section class="section-block">
+    <div class="section-header">
+      <span class="section-label">学術論文</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="books-grid">
+      <!-- 論文01 -->
+      <a href="https://www.pixiv.net/novel/show.php?id=29676772" target="_blank" rel="noopener noreferrer" class="book-card">
+        <div class="book-cover-wrap" style="background: #fff;">
+          <img src="material_nine_paper_01_v3.jpg" alt="マテリアル・ナイン 学術論文01" class="book-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">PAPER 01</span>
+          <span class="book-link-tag">PIXIV →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 問い合わせ -->
+  <section class="section-block">
+    <div class="section-header">
+      <span class="section-label">問い合わせ</span>
+      <div class="section-line"></div>
+    </div>
+    <div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSccxssg9-U8XS82XSZvD6xG-8kG8e_tNryQ-GOYVPLW--BX-A/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="contact-link">
+        感想・お問い合わせはこちら ▶
+      </a>
+    </div>
+  </section>
+</main>
 
 <footer>
   <div class="footer-eq">lim(x→∞) stories = ∞</div>
