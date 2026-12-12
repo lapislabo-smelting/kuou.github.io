@@ -121,6 +121,8 @@
     transform: scale(1.03);
     opacity: 0.9;
   }
+
+  /* 1行フッター（学術論文用） */
   .book-footer {
     padding: 12px 14px;
     display: flex;
@@ -131,9 +133,46 @@
     border-top: 1px solid var(--border);
     background: var(--bg2);
   }
-  .books-grid-5 .book-footer {
+
+  /* 2段フッター（本編・外伝用：1行目に章＋バッジ、2行目にPIXIV→） */
+  .book-footer-stacked {
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .books-grid-5 .book-footer-stacked {
     padding: 10px 12px;
   }
+  .book-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .status-badge {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border: 1px solid;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .status-badge.complete {
+    color: var(--accent2);
+    border-color: rgba(168, 216, 176, 0.55);
+    background: rgba(168, 216, 176, 0.08);
+  }
+  .status-badge.ongoing {
+    color: var(--accent);
+    border-color: rgba(126, 184, 212, 0.55);
+    background: rgba(126, 184, 212, 0.08);
+  }
+
   .book-vol {
     font-family: 'Share Tech Mono', monospace;
     font-size: 11px;
@@ -228,7 +267,9 @@
     .intro-catch { font-size: 15px; }
     .difficulty-guide { padding: 16px 16px; font-size: 11.5px; line-height: 1.85; }
     .books-grid, .books-grid-5 { gap: 12px; }
-    .book-footer, .books-grid-5 .book-footer { padding: 10px 10px; min-height: 36px; }
+    .book-footer { padding: 10px 10px; min-height: 36px; }
+    .book-footer-stacked, .books-grid-5 .book-footer-stacked { padding: 8px 10px; gap: 5px; }
+    .status-badge { font-size: 9px; padding: 1px 5px; letter-spacing: 0.5px; }
     .book-vol, .books-grid-5 .book-vol { font-size: 9.5px; letter-spacing: 0.5px; }
     .book-link-tag, .book-paid-tag { font-size: 9px; letter-spacing: 0; }
     .book-title, .books-grid-5 .book-title { padding: 10px 10px 14px; font-size: 11px; line-height: 1.65; }
@@ -278,9 +319,14 @@
         <div class="book-cover-wrap">
           <img src="material_nine_01.jpg" alt="マテリアル・ナイン 第1章" class="book-cover">
         </div>
-        <div class="book-footer">
-          <span class="book-vol">CHAPTER 01</span>
-          <span class="book-link-tag">PIXIV →</span>
+        <div class="book-footer-stacked">
+          <div class="book-footer-row">
+            <span class="book-vol">CHAPTER 01</span>
+            <span class="status-badge complete">完結</span>
+          </div>
+          <div class="book-footer-row">
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
         </div>
         <div class="book-title">魔術を日常とする転生先異世界で、元技術者が精錬と材料工学で魔術を打ち破る第1章</div>
       </a>
@@ -290,9 +336,14 @@
         <div class="book-cover-wrap">
           <img src="material_nine_02.jpg" alt="マテリアル・ナイン 第2章" class="book-cover">
         </div>
-        <div class="book-footer">
-          <span class="book-vol">CHAPTER 02</span>
-          <span class="book-link-tag">PIXIV →</span>
+        <div class="book-footer-stacked">
+          <div class="book-footer-row">
+            <span class="book-vol">CHAPTER 02</span>
+            <span class="status-badge complete">完結</span>
+          </div>
+          <div class="book-footer-row">
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
         </div>
         <div class="book-title">「万物の源はオレだ――」魔術を発現させない青年は、どこかクオウに似ていて――同類でありながら正反対な道を歩んだ男たちの理論が交錯する第2章</div>
       </a>
@@ -302,9 +353,14 @@
         <div class="book-cover-wrap">
           <img src="material_nine_03.jpg" alt="マテリアル・ナイン 第3章" class="book-cover">
         </div>
-        <div class="book-footer">
-          <span class="book-vol">CHAPTER 03</span>
-          <span class="book-link-tag">PIXIV →</span>
+        <div class="book-footer-stacked">
+          <div class="book-footer-row">
+            <span class="book-vol">CHAPTER 03</span>
+            <span class="status-badge complete">完結</span>
+          </div>
+          <div class="book-footer-row">
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
         </div>
         <div class="book-title">一度入国すれば二度と戻れぬ宗教孤立国家『クナ・ハギオス』。そこで目にしたのは、聖母の「奇跡」と、それに盲目的に縋る民衆の異様な多幸感だった。ヒトの生死の救済を問う第3章</div>
       </a>
@@ -314,9 +370,14 @@
         <div class="book-cover-wrap">
           <img src="material_nine_04.jpg" alt="マテリアル・ナイン 第4章" class="book-cover">
         </div>
-        <div class="book-footer">
-          <span class="book-vol">CHAPTER 04</span>
-          <span class="book-link-tag">PIXIV →</span>
+        <div class="book-footer-stacked">
+          <div class="book-footer-row">
+            <span class="book-vol">CHAPTER 04</span>
+            <span class="status-badge ongoing">連載中</span>
+          </div>
+          <div class="book-footer-row">
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
         </div>
         <div class="book-title">「連続魔術」「錬金術」――それらを紐解くカギは、原初の遺物が眠る古代遺跡『アルカ・プレロマ』にある？世界の根源の欠片を手に入れる第4章</div>
       </a>
@@ -335,9 +396,14 @@
         <div class="book-cover-wrap">
           <img src="material_nine_gaiden01.jpg" alt="マテリアル・ナイン SUB STORY 01" class="book-cover">
         </div>
-        <div class="book-footer">
-          <span class="book-vol">SUB STORY 01</span>
-          <span class="book-link-tag">PIXIV →</span>
+        <div class="book-footer-stacked">
+          <div class="book-footer-row">
+            <span class="book-vol">SUB STORY 01</span>
+            <span class="status-badge complete">完結</span>
+          </div>
+          <div class="book-footer-row">
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
         </div>
         <div class="book-title">半導体大手『YOKOYA Electronics』の若き開発本部長・横谷直樹は、非効率や人間関係という「ノイズ」を冷徹に排除し、完璧な統制システムを築き上げていた。しかし、すべてが数式通りに駆動するはずの夜、人間の怨恨という計算外のバグが彼の命とシステムを打ち砕く</div>
       </a>
@@ -347,9 +413,14 @@
         <div class="book-cover-wrap">
           <img src="material_nine_gaiden02.jpg" alt="マテリアル・ナイン SUB STORY 02" class="book-cover">
         </div>
-        <div class="book-footer">
-          <span class="book-vol">SUB STORY 02</span>
-          <span class="book-link-tag">PIXIV →</span>
+        <div class="book-footer-stacked">
+          <div class="book-footer-row">
+            <span class="book-vol">SUB STORY 02</span>
+            <span class="status-badge complete">完結</span>
+          </div>
+          <div class="book-footer-row">
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
         </div>
         <div class="book-title">スポンジチタン精錬プラントの現場リーダー・黒鉄九奥は、原因不明の硬度オーバーと歩留まり低下という現場課題解決に挑む。だが、完璧な純度と秩序を手にした矢先、加熱炉の微細な圧力異常から水蒸気爆発の危機に直面し、現場を守るため緊急弁へと走る</div>
       </a>
@@ -359,9 +430,14 @@
         <div class="book-cover-wrap">
           <img src="material_nine_gaiden03.jpg" alt="マテリアル・ナイン SUB STORY 03" class="book-cover">
         </div>
-        <div class="book-footer">
-          <span class="book-vol">SUB STORY 03</span>
-          <span class="book-link-tag">PIXIV →</span>
+        <div class="book-footer-stacked">
+          <div class="book-footer-row">
+            <span class="book-vol">SUB STORY 03</span>
+            <span class="status-badge complete">完結</span>
+          </div>
+          <div class="book-footer-row">
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
         </div>
         <div class="book-title">息子・クオウが残した精錬プラントでアダマを量産する父・ガラムだが、魔術付与のない地金は「ナマクラ」と蔑まれ一本も売れない。業を煮やしたガラムは王国軍の調達場へ乗り込む。「職人の勘ではなく工程が品質を保証する」――現場のインフラを支える熱き父親の物語</div>
       </a>
@@ -371,9 +447,14 @@
         <div class="book-cover-wrap">
           <img src="material_nine_gaiden04.jpg" alt="マテリアル・ナイン SUB STORY 04" class="book-cover">
         </div>
-        <div class="book-footer">
-          <span class="book-vol">SUB STORY 04</span>
-          <span class="book-link-tag">PIXIV →</span>
+        <div class="book-footer-stacked">
+          <div class="book-footer-row">
+            <span class="book-vol">SUB STORY 04</span>
+            <span class="status-badge complete">完結</span>
+          </div>
+          <div class="book-footer-row">
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
         </div>
         <div class="book-title">多重魔術競技会へ挑む高等部特待生・ユイとマーチャだが、二層の反属性が反発して自爆を繰り返す。「無能」クオウの流体力学的アドバイスをヒントに、同軸二層流を完成させる。勝利の栄誉と引き換えにプライドを粉砕された、秀才たちのドタバタ学園コメディ</div>
       </a>
@@ -383,9 +464,14 @@
         <div class="book-cover-wrap">
           <img src="material_nine_gaiden05.jpg" alt="マテリアル・ナイン SUB STORY 05" class="book-cover">
         </div>
-        <div class="book-footer">
-          <span class="book-vol">SUB STORY 05</span>
-          <span class="book-link-tag">PIXIV →</span>
+        <div class="book-footer-stacked">
+          <div class="book-footer-row">
+            <span class="book-vol">SUB STORY 05</span>
+            <span class="status-badge complete">完結</span>
+          </div>
+          <div class="book-footer-row">
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
         </div>
         <div class="book-title">すべてを数式と理論で支配する『秩序（ヨコヤ）』と、直感と恋心で突っ走る『混沌（ニリーナ）』。完璧な計算を狂わせる最大のノイズは、打算ゼロの純粋な恋心だった。歪で最強の凸凹バディが誕生するまでの、ラブコメ・スピンオフ</div>
       </a>
