@@ -131,7 +131,7 @@
     letter-spacing: 1px;
   }
 
-  /* 書影横並びグリッド（本編・論文4列 / 外伝5列） */
+  /* 書影横並びグリッド（本編・論文4列 / 外伝5列 / 図面2列） */
   .books-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -141,6 +141,11 @@
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 20px;
+  }
+  .blueprints-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
   }
   .book-card {
     background: var(--bg2);
@@ -168,6 +173,12 @@
     overflow: hidden;
     background: #05080b;
   }
+  .blueprint-cover-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #071929;
+  }
   .book-cover {
     width: 100%;
     height: 100%;
@@ -176,12 +187,21 @@
     display: block;
     transition: transform 0.4s ease, opacity 0.3s ease;
   }
-  a.book-card:hover .book-cover {
+  .blueprint-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transition: transform 0.4s ease, opacity 0.3s ease;
+  }
+  a.book-card:hover .book-cover,
+  a.book-card:hover .blueprint-cover {
     transform: scale(1.03);
     opacity: 0.9;
   }
 
-  /* 1行フッター（学術論文用） */
+  /* 1行フッター（学術論文・設計図面用） */
   .book-footer {
     padding: 12px 14px;
     display: flex;
@@ -280,7 +300,7 @@
     color: var(--text);
     border-top: 1px solid var(--border);
     background: rgba(5, 8, 11, 0.4);
-    min-height: 158px;
+    min-height: 185px;
   }
   .paper-level {
     font-size: 11px;
@@ -329,6 +349,18 @@
     color: var(--accent);
   }
 
+  /* Subgrid対応ブラウザでは行の高さを自動同期 */
+  @supports (grid-template-rows: subgrid) {
+    .papers-grid .book-card {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+    .papers-grid .paper-title-box {
+      min-height: 0;
+    }
+  }
+
   .book-card:nth-child(1) { animation-delay: 0.1s; }
   .book-card:nth-child(2) { animation-delay: 0.2s; }
   .book-card:nth-child(3) { animation-delay: 0.3s; }
@@ -366,11 +398,11 @@
   
   @media (max-width: 1200px) {
     .books-grid-5 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .paper-title-box { min-height: 180px; }
+    .paper-title-box { min-height: 205px; }
   }
   @media (max-width: 900px) {
     .books-grid, .books-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .paper-title-box { min-height: 150px; }
+    .paper-title-box { min-height: 185px; }
   }
   @media (max-width: 768px) {
     header { padding: 40px 24px 30px; }
@@ -384,13 +416,14 @@
     .intro-catch { font-size: 15px; }
     .difficulty-guide { padding: 16px 16px; font-size: 11.5px; line-height: 1.85; }
     .books-grid, .books-grid-5 { gap: 12px; }
+    .blueprints-grid { grid-template-columns: 1fr; gap: 16px; }
     .book-footer { padding: 10px 10px; min-height: 36px; }
     .book-footer-stacked, .books-grid-5 .book-footer-stacked { padding: 8px 10px; gap: 5px; }
     .status-badge { font-size: 9px; padding: 1px 5px; letter-spacing: 0.5px; }
     .book-vol, .books-grid-5 .book-vol { font-size: 9.5px; letter-spacing: 0.5px; }
     .book-link-tag, .book-paid-tag { font-size: 9px; letter-spacing: 0; }
     .book-title, .books-grid-5 .book-title { padding: 10px 10px 14px; font-size: 11px; line-height: 1.65; }
-    .paper-title-box { padding: 10px 10px 12px; font-size: 11px; line-height: 1.65; min-height: 165px; }
+    .paper-title-box { padding: 10px 10px 12px; font-size: 11px; line-height: 1.65; min-height: 225px; }
     .paper-level { font-size: 10px; }
     .paper-theory-box { padding: 10px 10px 14px; }
     .paper-theory-heading { font-size: 10px; }
@@ -399,6 +432,13 @@
     .footer-right { text-align: center; }
     .footer-copy { font-size: 10px; }
     .footer-notice { font-size: 9.5px; }
+  }
+  @supports (grid-template-rows: subgrid) {
+    @media (max-width: 768px) {
+      .papers-grid .paper-title-box {
+        min-height: 0;
+      }
+    }
   }
 </style>
 </head>
@@ -636,7 +676,7 @@
       <div><span class="difficulty-stars">★★★★☆</span>【特級機密・研究開発レベル】</div>
       <div><span class="difficulty-stars">★★★★★</span>【禁術指定・理論物理デバッグレベル】</div>
     </div>
-    <div class="books-grid">
+    <div class="books-grid papers-grid">
       <!-- 論文01 -->
       <a href="https://www.pixiv.net/novel/show.php?id=29676772" target="_blank" rel="noopener noreferrer" class="book-card">
         <div class="book-cover-wrap" style="background: #fff;">
@@ -728,6 +768,27 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 設計図面（ユニークメタル） -->
+  <section class="section-block">
+    <div class="section-header">
+      <span class="section-label">設計図面（ユニークメタル）</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="blueprints-grid">
+      <!-- MN-J02 -->
+      <a href="https://www.pixiv.net/artworks/152881422" target="_blank" rel="noopener noreferrer" class="book-card">
+        <div class="blueprint-cover-wrap">
+          <img src="MN-J02.jpeg" alt="対象術位相反転ジャミングユニット「バタフライ」" class="blueprint-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">MN-J02</span>
+          <span class="book-link-tag">PIXIV →</span>
+        </div>
+        <div class="book-title">対象術位相反転ジャミングユニット「バタフライ」</div>
+      </a>
     </div>
   </section>
 
