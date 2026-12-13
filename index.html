@@ -271,6 +271,17 @@
     font-size: 11.5px;
     line-height: 1.7;
   }
+
+  /* 学術論文：1個目の箱（解読難度＋タイトル） */
+  .paper-title-box {
+    padding: 12px 14px 14px;
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    background: rgba(5, 8, 11, 0.4);
+    min-height: 158px;
+  }
   .paper-level {
     font-size: 11px;
     font-weight: 700;
@@ -278,6 +289,46 @@
     letter-spacing: 1px;
     margin-bottom: 6px;
   }
+
+  /* 学術論文：2個目の箱（使用する理論・物理モデル） */
+  .paper-theory-box {
+    padding: 12px 14px 16px;
+    border-top: 1px solid var(--border);
+    background: rgba(8, 13, 18, 0.75);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .paper-theory-heading {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed rgba(168, 216, 176, 0.25);
+  }
+  .paper-theory-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 11px;
+    line-height: 1.65;
+    color: var(--text-dim);
+  }
+  .paper-theory-list li {
+    position: relative;
+    padding-left: 11px;
+  }
+  .paper-theory-list li::before {
+    content: '・';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--accent);
+  }
+
   .book-card:nth-child(1) { animation-delay: 0.1s; }
   .book-card:nth-child(2) { animation-delay: 0.2s; }
   .book-card:nth-child(3) { animation-delay: 0.3s; }
@@ -315,9 +366,11 @@
   
   @media (max-width: 1200px) {
     .books-grid-5 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .paper-title-box { min-height: 180px; }
   }
   @media (max-width: 900px) {
     .books-grid, .books-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .paper-title-box { min-height: 150px; }
   }
   @media (max-width: 768px) {
     header { padding: 40px 24px 30px; }
@@ -337,7 +390,11 @@
     .book-vol, .books-grid-5 .book-vol { font-size: 9.5px; letter-spacing: 0.5px; }
     .book-link-tag, .book-paid-tag { font-size: 9px; letter-spacing: 0; }
     .book-title, .books-grid-5 .book-title { padding: 10px 10px 14px; font-size: 11px; line-height: 1.65; }
+    .paper-title-box { padding: 10px 10px 12px; font-size: 11px; line-height: 1.65; min-height: 165px; }
     .paper-level { font-size: 10px; }
+    .paper-theory-box { padding: 10px 10px 14px; }
+    .paper-theory-heading { font-size: 10px; }
+    .paper-theory-list { font-size: 10px; line-height: 1.6; gap: 6px; }
     footer { padding: 30px 24px; flex-direction: column; align-items: center; gap: 12px; }
     .footer-right { text-align: center; }
     .footer-copy { font-size: 10px; }
@@ -589,9 +646,17 @@
           <span class="book-vol">PAPER 01</span>
           <span class="book-link-tag">PIXIV →</span>
         </div>
-        <div class="book-title">
+        <div class="paper-title-box">
           <div class="paper-level">解読難度★★☆☆☆</div>
           <div>大気中エーテルを溶媒とする非平衡マナ接着反応の界面破壊力学、および高純度結晶格子（4N）による位相絶縁メカニズムに関する工学的考察</div>
+        </div>
+        <div class="paper-theory-box">
+          <div class="paper-theory-heading">使用する理論・物理モデル</div>
+          <ul class="paper-theory-list">
+            <li>界面破壊力学・応力集中理論（楕円形マイクロクラック先端の局所最大応力、界面破壊靭性値 K_Ic）</li>
+            <li>ロータス効果類似の界面物理モデル（欠陥サイト排除による界面インピーダンス発散）</li>
+            <li>並進運動エネルギーの非消去性・ベクトル受け流し力学（脆性チッピング限界）</li>
+          </ul>
         </div>
       </a>
 
@@ -604,9 +669,17 @@
           <span class="book-vol">PAPER 02</span>
           <span class="book-paid-tag">有料版同梱予定</span>
         </div>
-        <div class="book-title">
+        <div class="paper-title-box">
           <div class="paper-level">解読難度★★★★☆</div>
           <div>原子熱振動の位相同期による純度7N結晶の魔術拒絶空間（AMF）形成メカニズム、および有機糖類複合圧電キャパシタによる外部マスタークロック同期に関する工学的考察</div>
+        </div>
+        <div class="paper-theory-box">
+          <div class="paper-theory-heading">使用する理論・物理モデル</div>
+          <ul class="paper-theory-list">
+            <li>拡張蔵本モデル（不純物散乱ノイズ η_i(t) と外部マスタークロック結合を含む結合振動子系）</li>
+            <li>逆圧電効果の圧電構成方程式（生体酸化還元電位 → 金属錯体緩和発振 → 高周波音響フォノン励起）</li>
+            <li>秩序変数2乗則のブリッジ方程式＆ポテンシャル井戸空間減衰モデル（大気エーテル密度のガウス型空間枯渇プロファイル）</li>
+          </ul>
         </div>
       </div>
 
@@ -619,9 +692,17 @@
           <span class="book-vol">PAPER 03</span>
           <span class="book-paid-tag">有料版同梱予定</span>
         </div>
-        <div class="book-title">
+        <div class="paper-title-box">
           <div class="paper-level">解読難度★★★☆☆</div>
           <div>同軸多層流の断熱スリーブ理論に基づく相反元素多重魔術の相変化（キャビテーション）抑制メカニズム、および収束射出に関する熱流体工学的考察</div>
+        </div>
+        <div class="paper-theory-box">
+          <div class="paper-theory-heading">使用する理論・物理モデル</div>
+          <ul class="paper-theory-list">
+            <li>円筒多層系の定常熱伝導方程式・対流熱伝達抵抗の直列結合則（気相風断熱スリーブによる熱通過率低減）</li>
+            <li>ケルビン・ヘルムホルツ不安定性と境界レイノルズ数同期則（全3界面の相対速度スリップ ⊿v_i → 0 制御）</li>
+            <li>ベルヌーイの定理・運動量保存則に基づく圧縮収束モデル</li>
+          </ul>
         </div>
       </div>
 
@@ -634,9 +715,17 @@
           <span class="book-vol">PAPER 04</span>
           <span class="book-paid-tag">有料版同梱予定</span>
         </div>
-        <div class="book-title">
+        <div class="paper-title-box">
           <div class="paper-level">解読難度★★★★☆</div>
           <div>自由電子ポテンシャル制御による魔術障壁の高圧バイパス通電理論、ならびに大気電子渦電流による空間磁場形成と生体インフォース磁場反転高速移動に関する電磁気学的考察</div>
+        </div>
+        <div class="paper-theory-box">
+          <div class="paper-theory-heading">使用する理論・物理モデル</div>
+          <ul class="paper-theory-list">
+            <li>分布定数伝送線路モデル＆絶縁破壊バイパス通電理論（シグモイド転移関数による障壁インピーダンス急落）</li>
+            <li>マクスウェル・アンペールの法則＆ビオ・サバールの法則（旋回電位ポテンシャルによる大気電子渦電流・無コイル空間磁場勾配形成）</li>
+            <li>ローレンツ力＆磁気双極子勾配力による磁場反転推進理論</li>
+          </ul>
         </div>
       </div>
     </div>
