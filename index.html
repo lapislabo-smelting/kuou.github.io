@@ -114,7 +114,7 @@
     border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     padding: 20px 26px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
     font-size: 13px;
     line-height: 1.95;
     color: var(--text);
@@ -129,6 +129,61 @@
   .difficulty-stars {
     color: var(--accent);
     letter-spacing: 1px;
+  }
+
+  /* 技術相関・攻略ツリー */
+  .tech-tree-card {
+    display: block;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 32px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.6s ease both;
+  }
+  .tech-tree-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(126, 184, 212, 0.15);
+  }
+  .tech-tree-img-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #071929;
+  }
+  .tech-tree-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease, opacity 0.3s ease;
+  }
+  .tech-tree-card:hover .tech-tree-img {
+    transform: scale(1.01);
+    opacity: 0.92;
+  }
+  .tech-tree-footer {
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .tech-tree-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text);
+    letter-spacing: 1.5px;
+  }
+  .tech-tree-zoom {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    white-space: nowrap;
   }
 
   /* 書影横並びグリッド（本編・論文4列 / 外伝5列 / 図面2列） */
@@ -159,25 +214,58 @@
     transition: all 0.3s ease;
     animation: fadeIn 0.6s ease both;
   }
-  a.book-card:hover {
+  a.book-card:hover,
+  .book-card.split-card:hover {
     border-color: var(--accent);
     transform: translateY(-4px);
     box-shadow: 0 8px 24px rgba(126, 184, 212, 0.15);
   }
-  .book-card.no-link {
-    cursor: default;
+  .split-link-area {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  .split-body-link {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-decoration: none;
+    color: inherit;
   }
   .book-cover-wrap {
     width: 100%;
     aspect-ratio: 3 / 4;
     overflow: hidden;
     background: #05080b;
+    position: relative;
   }
   .blueprint-cover-wrap {
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background: #071929;
+    position: relative;
+  }
+  .zoom-hint-badge {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(8, 12, 16, 0.82);
+    border: 1px solid rgba(126, 184, 212, 0.5);
+    color: var(--accent);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 10px;
+    padding: 3px 8px;
+    letter-spacing: 0.5px;
+    pointer-events: none;
+    opacity: 0.9;
+    transition: all 0.25s ease;
+  }
+  a.book-card:hover .zoom-hint-badge,
+  .split-link-area:hover .zoom-hint-badge {
+    background: rgba(13, 17, 23, 0.95);
+    border-color: #fff;
+    color: #fff;
   }
   .book-cover {
     width: 100%;
@@ -196,7 +284,7 @@
     transition: transform 0.4s ease, opacity 0.3s ease;
   }
   a.book-card:hover .book-cover,
-  a.book-card:hover .blueprint-cover {
+  .split-link-area:hover .blueprint-cover {
     transform: scale(1.03);
     opacity: 0.9;
   }
@@ -415,8 +503,13 @@
     .intro-box { padding: 24px 20px; font-size: 13px; }
     .intro-catch { font-size: 15px; }
     .difficulty-guide { padding: 16px 16px; font-size: 11.5px; line-height: 1.85; }
+    .tech-tree-card { margin-bottom: 24px; }
+    .tech-tree-footer { padding: 8px 12px; }
+    .tech-tree-label { font-size: 10px; letter-spacing: 0.5px; }
+    .tech-tree-zoom { font-size: 10px; }
     .books-grid, .books-grid-5 { gap: 12px; }
     .blueprints-grid { grid-template-columns: 1fr; gap: 16px; }
+    .zoom-hint-badge { font-size: 9px; padding: 2px 6px; right: 6px; bottom: 6px; }
     .book-footer { padding: 10px 10px; min-height: 36px; }
     .book-footer-stacked, .books-grid-5 .book-footer-stacked { padding: 8px 10px; gap: 5px; }
     .status-badge { font-size: 9px; padding: 1px 5px; letter-spacing: 0.5px; }
@@ -676,6 +769,18 @@
       <div><span class="difficulty-stars">★★★★☆</span>【特級機密・研究開発レベル】</div>
       <div><span class="difficulty-stars">★★★★★</span>【禁術指定・理論物理デバッグレベル】</div>
     </div>
+
+    <!-- 技術相関・攻略ツリー -->
+    <a href="material_nine_tech_tree_v2.jpg" target="_blank" rel="noopener noreferrer" class="tech-tree-card">
+      <div class="tech-tree-img-wrap">
+        <img src="material_nine_tech_tree_v2.jpg" alt="『マテリアル・ナイン』技術相関・攻略ツリー：物理法則による魔術デバッグの連鎖" class="tech-tree-img">
+      </div>
+      <div class="tech-tree-footer">
+        <span class="tech-tree-label">DOC-ID: MN-TREE-01-04 // 技術相関・攻略ツリー</span>
+        <span class="tech-tree-zoom">クリック（タップ）で原寸大表示 ↗</span>
+      </div>
+    </a>
+
     <div class="books-grid papers-grid">
       <!-- 論文01 -->
       <a href="https://www.pixiv.net/novel/show.php?id=29676772" target="_blank" rel="noopener noreferrer" class="book-card">
@@ -701,9 +806,10 @@
       </a>
 
       <!-- 論文02 -->
-      <div class="book-card no-link">
+      <a href="material_nine_paper_02_v3.jpg" target="_blank" rel="noopener noreferrer" class="book-card">
         <div class="book-cover-wrap" style="background: #fff;">
           <img src="material_nine_paper_02_v3.jpg" alt="マテリアル・ナイン 学術論文02" class="book-cover">
+          <span class="zoom-hint-badge">原寸大 ↗</span>
         </div>
         <div class="book-footer">
           <span class="book-vol">PAPER 02</span>
@@ -721,12 +827,13 @@
             <li>秩序変数2乗則のブリッジ方程式＆ポテンシャル井戸空間減衰モデル（大気エーテル密度のガウス型空間枯渇プロファイル）</li>
           </ul>
         </div>
-      </div>
+      </a>
 
       <!-- 論文03 -->
-      <div class="book-card no-link">
+      <a href="material_nine_paper_03_v1.jpg" target="_blank" rel="noopener noreferrer" class="book-card">
         <div class="book-cover-wrap" style="background: #fff;">
           <img src="material_nine_paper_03_v1.jpg" alt="マテリアル・ナイン 学術論文03" class="book-cover">
+          <span class="zoom-hint-badge">原寸大 ↗</span>
         </div>
         <div class="book-footer">
           <span class="book-vol">PAPER 03</span>
@@ -744,12 +851,13 @@
             <li>ベルヌーイの定理・運動量保存則に基づく圧縮収束モデル</li>
           </ul>
         </div>
-      </div>
+      </a>
 
       <!-- 論文04 -->
-      <div class="book-card no-link">
+      <a href="material_nine_paper_04_v4.jpg" target="_blank" rel="noopener noreferrer" class="book-card">
         <div class="book-cover-wrap" style="background: #fff;">
           <img src="material_nine_paper_04_v4.jpg" alt="マテリアル・ナイン 学術論文04" class="book-cover">
+          <span class="zoom-hint-badge">原寸大 ↗</span>
         </div>
         <div class="book-footer">
           <span class="book-vol">PAPER 04</span>
@@ -767,7 +875,7 @@
             <li>ローレンツ力＆磁気双極子勾配力による磁場反転推進理論</li>
           </ul>
         </div>
-      </div>
+      </a>
     </div>
   </section>
 
@@ -779,16 +887,21 @@
     </div>
     <div class="blueprints-grid">
       <!-- MN-J02 -->
-      <a href="https://www.pixiv.net/artworks/152881422" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="blueprint-cover-wrap">
-          <img src="MN-J02.jpeg" alt="対象術位相反転ジャミングユニット「バタフライ」" class="blueprint-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">MN-J02</span>
-          <span class="book-link-tag">PIXIV →</span>
-        </div>
-        <div class="book-title">対象術位相反転ジャミングユニット「バタフライ」</div>
-      </a>
+      <div class="book-card split-card">
+        <a href="MN-J02.jpeg" target="_blank" rel="noopener noreferrer" class="split-link-area">
+          <div class="blueprint-cover-wrap">
+            <img src="MN-J02.jpeg" alt="対象術位相反転ジャミングユニット「バタフライ」" class="blueprint-cover">
+            <span class="zoom-hint-badge">原寸大 ↗</span>
+          </div>
+        </a>
+        <a href="https://www.pixiv.net/artworks/152881422" target="_blank" rel="noopener noreferrer" class="split-body-link">
+          <div class="book-footer">
+            <span class="book-vol">MN-J02</span>
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
+          <div class="book-title">対象術位相反転ジャミングユニット「バタフライ」</div>
+        </a>
+      </div>
     </div>
   </section>
 
