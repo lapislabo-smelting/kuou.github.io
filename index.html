@@ -8,19 +8,65 @@
 <style>
   :root { --bg: #080c10; --bg2: #0d1117; --accent: #7eb8d4; --accent2: #a8d8b0; --accent3: #d4a8c0; --text: #c8d8e8; --text-dim: #5a7080; --text-mute: #2a3840; --border: #1a2830; --glow: rgba(126,184,212,0.15); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--text); font-family: 'Noto Serif JP', serif; min-height: 100vh; overflow-x: hidden; cursor: crosshair; }
   .formula-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .formula-bg span { position: absolute; font-family: 'Share Tech Mono', monospace; color: var(--text-mute); font-size: 11px; white-space: nowrap; animation: drift linear infinite; opacity: 0.6; }
   @keyframes drift { from { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { transform: translateY(-100vh); opacity: 0; } }
   .grid-overlay { position: fixed; inset: 0; background-image: linear-gradient(rgba(126,184,212,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(126,184,212,0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
-  header { position: relative; z-index: 10; padding: 60px 80px 40px; border-bottom: 1px solid var(--border); }
+  header { position: relative; z-index: 10; padding: 60px 80px 32px; border-bottom: 1px solid var(--border); }
   .site-title { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300; letter-spacing: 8px; color: #fff; line-height: 1; }
   .site-subtitle { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--text-dim); margin-top: 12px; letter-spacing: 2px; }
+
+  /* ヘッダー内ジャンプメニュー */
+  .jump-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .jump-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 16px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    text-decoration: none;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12.5px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+  }
+  .jump-btn::before {
+    content: '[ ';
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--text-dim);
+  }
+  .jump-btn::after {
+    content: ' ]';
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--text-dim);
+  }
+  .jump-btn:hover {
+    border-color: var(--accent);
+    color: #fff;
+    background: rgba(126, 184, 212, 0.1);
+    transform: translateY(-1px);
+  }
+  .jump-btn:hover::before,
+  .jump-btn:hover::after {
+    color: var(--accent);
+  }
+
   .banner-wrap { position: relative; z-index: 10; width: 100%; height: 320px; overflow: hidden; }
   .banner-img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
   .banner-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(8,12,16,0.1) 0%, rgba(8,12,16,0.0) 40%, rgba(8,12,16,0.8) 100%); }
   main { position: relative; z-index: 10; padding: 60px 80px; }
-  .section-block { margin-bottom: 72px; }
+  .section-block { margin-bottom: 72px; scroll-margin-top: 28px; }
   .section-block:last-child { margin-bottom: 0; }
   .section-header { display: flex; align-items: center; gap: 20px; margin-bottom: 32px; }
   .section-label { font-family: 'Noto Serif JP', serif; font-size: 16px; font-weight: 400; color: var(--accent); letter-spacing: 4px; }
@@ -284,6 +330,7 @@
     transition: transform 0.4s ease, opacity 0.3s ease;
   }
   a.book-card:hover .book-cover,
+  .split-link-area:hover .book-cover,
   .split-link-area:hover .blueprint-cover {
     transform: scale(1.03);
     opacity: 0.9;
@@ -493,8 +540,10 @@
     .paper-title-box { min-height: 185px; }
   }
   @media (max-width: 768px) {
-    header { padding: 40px 24px 30px; }
+    header { padding: 36px 20px 24px; }
     .site-title { font-size: 36px; }
+    .jump-nav { gap: 6px; margin-top: 18px; }
+    .jump-btn { padding: 6px 8px; font-size: 10.5px; letter-spacing: 0.5px; flex: 1; }
     .banner-wrap { height: 200px; }
     main { padding: 40px 24px; }
     .history-box { padding: 18px 20px; }
@@ -526,6 +575,11 @@
     .footer-copy { font-size: 10px; }
     .footer-notice { font-size: 9.5px; }
   }
+  @media (max-width: 375px) {
+    header { padding: 32px 14px 20px; }
+    .jump-nav { gap: 4px; }
+    .jump-btn { padding: 5px 5px; font-size: 10px; letter-spacing: 0; }
+  }
   @supports (grid-template-rows: subgrid) {
     @media (max-width: 768px) {
       .papers-grid .paper-title-box {
@@ -542,6 +596,12 @@
 <header>
   <h1 class="site-title">チタン工房</h1>
   <div class="site-subtitle">∑ n=1 to ∞ of stories(n)</div>
+  <nav class="jump-nav" aria-label="ページ内ナビゲーション">
+    <a href="#section-main" class="jump-btn">本編</a>
+    <a href="#section-sub" class="jump-btn">外伝</a>
+    <a href="#section-papers" class="jump-btn">学術論文</a>
+    <a href="#section-blueprints" class="jump-btn">設計図面</a>
+  </nav>
 </header>
 <div class="banner-wrap">
   <img src="banner2.jpeg" alt="チタン工房バナー" class="banner-img">
@@ -557,7 +617,7 @@
     <div class="history-box">
       <ul class="history-list">
         <li class="history-item">
-          <span class="history-date">2026.11.13</span>
+          <span class="history-date">2026.12.14</span>
           <span>本サイトを更新</span>
         </li>
         <li class="history-item">
@@ -585,7 +645,7 @@
   </section>
 
   <!-- 本編 -->
-  <section class="section-block">
+  <section id="section-main" class="section-block">
     <div class="section-header">
       <span class="section-label">本編</span>
       <div class="section-line"></div>
@@ -662,7 +722,7 @@
   </section>
 
   <!-- 外伝 -->
-  <section class="section-block">
+  <section id="section-sub" class="section-block">
     <div class="section-header">
       <span class="section-label">外伝</span>
       <div class="section-line"></div>
@@ -756,7 +816,7 @@
   </section>
 
   <!-- 学術論文 -->
-  <section class="section-block">
+  <section id="section-papers" class="section-block">
     <div class="section-header">
       <span class="section-label">学術論文</span>
       <div class="section-line"></div>
@@ -783,27 +843,32 @@
 
     <div class="books-grid papers-grid">
       <!-- 論文01 -->
-      <a href="https://www.pixiv.net/novel/show.php?id=29676772" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="book-cover-wrap" style="background: #fff;">
-          <img src="material_nine_paper_01_v3.jpg" alt="マテリアル・ナイン 学術論文01" class="book-cover">
-        </div>
-        <div class="book-footer">
-          <span class="book-vol">PAPER 01</span>
-          <span class="book-link-tag">PIXIV →</span>
-        </div>
-        <div class="paper-title-box">
-          <div class="paper-level">解読難度★★☆☆☆</div>
-          <div>大気中エーテルを溶媒とする非平衡マナ接着反応の界面破壊力学、および高純度結晶格子（4N）による位相絶縁メカニズムに関する工学的考察</div>
-        </div>
-        <div class="paper-theory-box">
-          <div class="paper-theory-heading">使用する理論・物理モデル</div>
-          <ul class="paper-theory-list">
-            <li>界面破壊力学・応力集中理論（楕円形マイクロクラック先端の局所最大応力、界面破壊靭性値 K_Ic）</li>
-            <li>ロータス効果類似の界面物理モデル（欠陥サイト排除による界面インピーダンス発散）</li>
-            <li>並進運動エネルギーの非消去性・ベクトル受け流し力学（脆性チッピング限界）</li>
-          </ul>
-        </div>
-      </a>
+      <div class="book-card split-card">
+        <a href="material_nine_paper_01_v3.jpg" target="_blank" rel="noopener noreferrer" class="split-link-area">
+          <div class="book-cover-wrap" style="background: #fff;">
+            <img src="material_nine_paper_01_v3.jpg" alt="マテリアル・ナイン 学術論文01" class="book-cover">
+            <span class="zoom-hint-badge">原寸大 ↗</span>
+          </div>
+        </a>
+        <a href="https://www.pixiv.net/novel/show.php?id=29676772" target="_blank" rel="noopener noreferrer" class="split-body-link">
+          <div class="book-footer">
+            <span class="book-vol">PAPER 01</span>
+            <span class="book-link-tag">PIXIV →</span>
+          </div>
+          <div class="paper-title-box">
+            <div class="paper-level">解読難度★★☆☆☆</div>
+            <div>大気中エーテルを溶媒とする非平衡マナ接着反応の界面破壊力学、および高純度結晶格子（4N）による位相絶縁メカニズムに関する工学的考察</div>
+          </div>
+          <div class="paper-theory-box">
+            <div class="paper-theory-heading">使用する理論・物理モデル</div>
+            <ul class="paper-theory-list">
+              <li>界面破壊力学・応力集中理論（楕円形マイクロクラック先端の局所最大応力、界面破壊靭性値 K_Ic）</li>
+              <li>ロータス効果類似の界面物理モデル（欠陥サイト排除による界面インピーダンス発散）</li>
+              <li>並進運動エネルギーの非消去性・ベクトル受け流し力学（脆性チッピング限界）</li>
+            </ul>
+          </div>
+        </a>
+      </div>
 
       <!-- 論文02 -->
       <a href="material_nine_paper_02_v3.jpg" target="_blank" rel="noopener noreferrer" class="book-card">
@@ -880,7 +945,7 @@
   </section>
 
   <!-- 設計図面（ユニークメタル） -->
-  <section class="section-block">
+  <section id="section-blueprints" class="section-block">
     <div class="section-header">
       <span class="section-label">設計図面（ユニークメタル）</span>
       <div class="section-line"></div>
