@@ -278,6 +278,11 @@
     text-decoration: none;
     color: inherit;
   }
+  .split-body-static {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
   .book-cover-wrap {
     width: 100%;
     aspect-ratio: 3 / 4;
@@ -435,7 +440,7 @@
     color: var(--text);
     border-top: 1px solid var(--border);
     background: rgba(5, 8, 11, 0.4);
-    min-height: 185px;
+    min-height: 175px;
   }
   .paper-level {
     font-size: 11px;
@@ -484,11 +489,11 @@
     color: var(--accent);
   }
 
-  /* Subgrid対応ブラウザでは行の高さを自動同期 */
+  /* Subgrid対応ブラウザでは上下の箱の高さを自動同期 */
   @supports (grid-template-rows: subgrid) {
     .papers-grid .book-card {
       display: grid;
-      grid-row: span 4;
+      grid-row: span 2;
       grid-template-rows: subgrid;
     }
     .papers-grid .paper-title-box {
@@ -871,76 +876,88 @@
       </div>
 
       <!-- 論文02 -->
-      <a href="material_nine_paper_02_v3.jpg" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="book-cover-wrap" style="background: #fff;">
-          <img src="material_nine_paper_02_v3.jpg" alt="マテリアル・ナイン 学術論文02" class="book-cover">
-          <span class="zoom-hint-badge">原寸大 ↗</span>
+      <div class="book-card split-card">
+        <a href="material_nine_paper_02_v3.jpg" target="_blank" rel="noopener noreferrer" class="split-link-area">
+          <div class="book-cover-wrap" style="background: #fff;">
+            <img src="material_nine_paper_02_v3.jpg" alt="マテリアル・ナイン 学術論文02" class="book-cover">
+            <span class="zoom-hint-badge">原寸大 ↗</span>
+          </div>
+        </a>
+        <div class="split-body-static">
+          <div class="book-footer">
+            <span class="book-vol">PAPER 02</span>
+            <span class="book-paid-tag">有料版同梱予定</span>
+          </div>
+          <div class="paper-title-box">
+            <div class="paper-level">解読難度★★★★☆</div>
+            <div>原子熱振動の位相同期による純度7N結晶の魔術拒絶空間（AMF）形成メカニズム、および有機糖類複合圧電キャパシタによる外部マスタークロック同期に関する工学的考察</div>
+          </div>
+          <div class="paper-theory-box">
+            <div class="paper-theory-heading">使用する理論・物理モデル</div>
+            <ul class="paper-theory-list">
+              <li>拡張蔵本モデル（不純物散乱ノイズ η_i(t) と外部マスタークロック結合を含む結合振動子系）</li>
+              <li>逆圧電効果の圧電構成方程式（生体酸化還元電位 → 金属錯体緩和発振 → 高周波音響フォノン励起）</li>
+              <li>秩序変数2乗則のブリッジ方程式＆ポテンシャル井戸空間減衰モデル（大気エーテル密度のガウス型空間枯渇プロファイル）</li>
+            </ul>
+          </div>
         </div>
-        <div class="book-footer">
-          <span class="book-vol">PAPER 02</span>
-          <span class="book-paid-tag">有料版同梱予定</span>
-        </div>
-        <div class="paper-title-box">
-          <div class="paper-level">解読難度★★★★☆</div>
-          <div>原子熱振動の位相同期による純度7N結晶の魔術拒絶空間（AMF）形成メカニズム、および有機糖類複合圧電キャパシタによる外部マスタークロック同期に関する工学的考察</div>
-        </div>
-        <div class="paper-theory-box">
-          <div class="paper-theory-heading">使用する理論・物理モデル</div>
-          <ul class="paper-theory-list">
-            <li>拡張蔵本モデル（不純物散乱ノイズ η_i(t) と外部マスタークロック結合を含む結合振動子系）</li>
-            <li>逆圧電効果の圧電構成方程式（生体酸化還元電位 → 金属錯体緩和発振 → 高周波音響フォノン励起）</li>
-            <li>秩序変数2乗則のブリッジ方程式＆ポテンシャル井戸空間減衰モデル（大気エーテル密度のガウス型空間枯渇プロファイル）</li>
-          </ul>
-        </div>
-      </a>
+      </div>
 
       <!-- 論文03 -->
-      <a href="material_nine_paper_03_v1.jpg" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="book-cover-wrap" style="background: #fff;">
-          <img src="material_nine_paper_03_v1.jpg" alt="マテリアル・ナイン 学術論文03" class="book-cover">
-          <span class="zoom-hint-badge">原寸大 ↗</span>
+      <div class="book-card split-card">
+        <a href="material_nine_paper_03_v1.jpg" target="_blank" rel="noopener noreferrer" class="split-link-area">
+          <div class="book-cover-wrap" style="background: #fff;">
+            <img src="material_nine_paper_03_v1.jpg" alt="マテリアル・ナイン 学術論文03" class="book-cover">
+            <span class="zoom-hint-badge">原寸大 ↗</span>
+          </div>
+        </a>
+        <div class="split-body-static">
+          <div class="book-footer">
+            <span class="book-vol">PAPER 03</span>
+            <span class="book-paid-tag">有料版同梱予定</span>
+          </div>
+          <div class="paper-title-box">
+            <div class="paper-level">解読難度★★★☆☆</div>
+            <div>同軸多層流の断熱スリーブ理論に基づく相反元素多重魔術の相変化（キャビテーション）抑制メカニズム、および収束射出に関する熱流体工学的考察</div>
+          </div>
+          <div class="paper-theory-box">
+            <div class="paper-theory-heading">使用する理論・物理モデル</div>
+            <ul class="paper-theory-list">
+              <li>円筒多層系の定常熱伝導方程式・対流熱伝達抵抗の直列結合則（気相風断熱スリーブによる熱通過率低減）</li>
+              <li>ケルビン・ヘルムホルツ不安定性と境界レイノルズ数同期則（全3界面の相対速度スリップ ⊿v_i → 0 制御）</li>
+              <li>ベルヌーイの定理・運動量保存則に基づく圧縮収束モデル</li>
+            </ul>
+          </div>
         </div>
-        <div class="book-footer">
-          <span class="book-vol">PAPER 03</span>
-          <span class="book-paid-tag">有料版同梱予定</span>
-        </div>
-        <div class="paper-title-box">
-          <div class="paper-level">解読難度★★★☆☆</div>
-          <div>同軸多層流の断熱スリーブ理論に基づく相反元素多重魔術の相変化（キャビテーション）抑制メカニズム、および収束射出に関する熱流体工学的考察</div>
-        </div>
-        <div class="paper-theory-box">
-          <div class="paper-theory-heading">使用する理論・物理モデル</div>
-          <ul class="paper-theory-list">
-            <li>円筒多層系の定常熱伝導方程式・対流熱伝達抵抗の直列結合則（気相風断熱スリーブによる熱通過率低減）</li>
-            <li>ケルビン・ヘルムホルツ不安定性と境界レイノルズ数同期則（全3界面の相対速度スリップ ⊿v_i → 0 制御）</li>
-            <li>ベルヌーイの定理・運動量保存則に基づく圧縮収束モデル</li>
-          </ul>
-        </div>
-      </a>
+      </div>
 
       <!-- 論文04 -->
-      <a href="material_nine_paper_04_v4.jpg" target="_blank" rel="noopener noreferrer" class="book-card">
-        <div class="book-cover-wrap" style="background: #fff;">
-          <img src="material_nine_paper_04_v4.jpg" alt="マテリアル・ナイン 学術論文04" class="book-cover">
-          <span class="zoom-hint-badge">原寸大 ↗</span>
+      <div class="book-card split-card">
+        <a href="material_nine_paper_04_v4.jpg" target="_blank" rel="noopener noreferrer" class="split-link-area">
+          <div class="book-cover-wrap" style="background: #fff;">
+            <img src="material_nine_paper_04_v4.jpg" alt="マテリアル・ナイン 学術論文04" class="book-cover">
+            <span class="zoom-hint-badge">原寸大 ↗</span>
+          </div>
+        </a>
+        <div class="split-body-static">
+          <div class="book-footer">
+            <span class="book-vol">PAPER 04</span>
+            <span class="book-paid-tag">有料版同梱予定</span>
+          </div>
+          <div class="paper-title-box">
+            <div class="paper-level">解読難度★★★★☆</div>
+            <div>自由電子ポテンシャル制御による魔術障壁の高圧バイパス通電理論、ならびに大気電子渦電流による空間磁場形成と生体インフォース磁場反転高速移動に関する電磁気学的考察</div>
+          </div>
+          <div class="paper-theory-box">
+            <div class="paper-theory-heading">使用する理論・物理モデル</div>
+            <ul class="paper-theory-list">
+              <li>分布定数伝送線路モデル＆絶縁破壊バイパス通電理論（シグモイド転移関数による障壁インピーダンス急落）</li>
+              <li>マクスウェル・アンペールの法則＆ビオ・サバールの法則（旋回電位ポテンシャルによる大気電子渦電流・無コイル空間磁場勾配形成）</li>
+              <li>ローレンツ力＆磁気双極子勾配力による磁場反転推進理論</li>
+            </ul>
+          </div>
         </div>
-        <div class="book-footer">
-          <span class="book-vol">PAPER 04</span>
-          <span class="book-paid-tag">有料版同梱予定</span>
-        </div>
-        <div class="paper-title-box">
-          <div class="paper-level">解読難度★★★★☆</div>
-          <div>自由電子ポテンシャル制御による魔術障壁の高圧バイパス通電理論、ならびに大気電子渦電流による空間磁場形成と生体インフォース磁場反転高速移動に関する電磁気学的考察</div>
-        </div>
-        <div class="paper-theory-box">
-          <div class="paper-theory-heading">使用する理論・物理モデル</div>
-          <ul class="paper-theory-list">
-            <li>分布定数伝送線路モデル＆絶縁破壊バイパス通電理論（シグモイド転移関数による障壁インピーダンス急落）</li>
-            <li>マクスウェル・アンペールの法則＆ビオ・サバールの法則（旋回電位ポテンシャルによる大気電子渦電流・無コイル空間磁場勾配形成）</li>
-            <li>ローレンツ力＆磁気双極子勾配力による磁場反転推進理論</li>
-          </ul>
-        </div>
-      </a>
+      </div>
     </div>
   </section>
 
