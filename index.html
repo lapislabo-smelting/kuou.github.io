@@ -2,7 +2,6 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="google-site-verification" content="SNGwDGVOA-4c8rnEeQnA_XxLNNyRHXTDacGyw1JSe_U" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>チタン工房｜『マテリアル・ナイン』公式サイト（とよぽん）</title>
 <meta name="description" content="サークル『チタン工房』（著者：とよぽん）の公式サイト。金属精錬と材料工学の知識で異世界の魔術を解き明かすハード・サイエンスファンタジー小説『マテリアル・ナイン』の本編・外伝・学術論文・設計図面を公開中。">
@@ -278,16 +277,19 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
+    align-items: stretch;
   }
   .books-grid-5 {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 20px;
+    align-items: stretch;
   }
   .blueprints-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
+    align-items: stretch;
   }
   .book-card {
     background: var(--bg2);
@@ -319,10 +321,10 @@
     text-decoration: none;
     color: inherit;
   }
-  .split-body-static {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+  .split-body-link:hover .book-paid-tag,
+  .split-body-link:hover .book-link-tag {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(168, 216, 176, 0.6);
   }
   .book-cover-wrap {
     width: 100%;
@@ -450,13 +452,16 @@
     color: var(--accent);
     letter-spacing: 1px;
     white-space: nowrap;
+    transition: color 0.2s ease;
   }
   .book-paid-tag {
     font-family: 'Noto Serif JP', serif;
     font-size: 10px;
+    font-weight: 700;
     color: var(--accent2);
     letter-spacing: 0.5px;
     white-space: nowrap;
+    transition: color 0.2s ease;
   }
   .book-title {
     padding: 12px 14px 16px;
@@ -481,7 +486,8 @@
     color: var(--text);
     border-top: 1px solid var(--border);
     background: rgba(5, 8, 11, 0.4);
-    min-height: 175px;
+    display: flex;
+    flex-direction: column;
   }
   .paper-level {
     font-size: 11px;
@@ -530,18 +536,6 @@
     color: var(--accent);
   }
 
-  /* Subgrid対応ブラウザでは上下の箱の高さを自動同期 */
-  @supports (grid-template-rows: subgrid) {
-    .papers-grid .book-card {
-      display: grid;
-      grid-row: span 2;
-      grid-template-rows: subgrid;
-    }
-    .papers-grid .paper-title-box {
-      min-height: 0;
-    }
-  }
-
   .book-card:nth-child(1) { animation-delay: 0.1s; }
   .book-card:nth-child(2) { animation-delay: 0.2s; }
   .book-card:nth-child(3) { animation-delay: 0.3s; }
@@ -579,11 +573,9 @@
   
   @media (max-width: 1200px) {
     .books-grid-5 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .paper-title-box { min-height: 205px; }
   }
   @media (max-width: 900px) {
     .books-grid, .books-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .paper-title-box { min-height: 185px; }
   }
   @media (max-width: 768px) {
     header { padding: 36px 20px 24px; }
@@ -605,13 +597,13 @@
     .books-grid, .books-grid-5 { gap: 12px; }
     .blueprints-grid { grid-template-columns: 1fr; gap: 16px; }
     .zoom-hint-badge { font-size: 9px; padding: 2px 6px; right: 6px; bottom: 6px; }
-    .book-footer { padding: 10px 10px; min-height: 36px; }
+    .book-footer { padding: 10px 8px; min-height: 36px; }
     .book-footer-stacked, .books-grid-5 .book-footer-stacked { padding: 8px 10px; gap: 5px; }
     .status-badge { font-size: 9px; padding: 1px 5px; letter-spacing: 0.5px; }
     .book-vol, .books-grid-5 .book-vol { font-size: 9.5px; letter-spacing: 0.5px; }
-    .book-link-tag, .book-paid-tag { font-size: 9px; letter-spacing: 0; }
+    .book-link-tag, .book-paid-tag { font-size: 8.5px; letter-spacing: 0; }
     .book-title, .books-grid-5 .book-title { padding: 10px 10px 14px; font-size: 11px; line-height: 1.65; }
-    .paper-title-box { padding: 10px 10px 12px; font-size: 11px; line-height: 1.65; min-height: 225px; }
+    .paper-title-box { padding: 10px 10px 12px; font-size: 11px; line-height: 1.65; }
     .paper-level { font-size: 10px; }
     .paper-theory-box { padding: 10px 10px 14px; }
     .paper-theory-heading { font-size: 10px; }
@@ -625,13 +617,6 @@
     header { padding: 32px 14px 20px; }
     .jump-nav { gap: 4px; }
     .jump-btn { padding: 5px 5px; font-size: 10px; letter-spacing: 0; }
-  }
-  @supports (grid-template-rows: subgrid) {
-    @media (max-width: 768px) {
-      .papers-grid .paper-title-box {
-        min-height: 0;
-      }
-    }
   }
 </style>
 </head>
@@ -662,6 +647,10 @@
     </div>
     <div class="history-box">
       <ul class="history-list">
+        <li class="history-item">
+          <span class="history-date">2026.12.16</span>
+          <span><a href="https://towish.booth.pm/items/9403099" target="_blank" rel="noopener noreferrer" class="history-link">BOOTH</a>にて1巻電子コンプリート版配信</span>
+        </li>
         <li class="history-item">
           <span class="history-date">2026.12.14</span>
           <span>本サイトを更新</span>
@@ -877,7 +866,7 @@
     </div>
 
     <!-- 技術相関・攻略ツリー -->
-    <a href="material_nine_tech_tree_v2.jpg" target="_blank" rel="noopener noreferrer" class="tech-tree-card">
+    <a href="material_nine_tech_tree_v2.jpg" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;" class="tech-tree-card">
       <div class="tech-tree-img-wrap">
         <img src="material_nine_tech_tree_v2.jpg" alt="『マテリアル・ナイン』技術相関・攻略ツリー：物理法則による魔術デバッグの連鎖" class="tech-tree-img">
       </div>
@@ -890,7 +879,7 @@
     <div class="books-grid papers-grid">
       <!-- 論文01 -->
       <div class="book-card split-card">
-        <a href="material_nine_paper_01_v3.jpg" target="_blank" rel="noopener noreferrer" class="split-link-area">
+        <a href="material_nine_paper_01_v3.jpg" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;" class="split-link-area">
           <div class="book-cover-wrap" style="background: #fff;">
             <img src="material_nine_paper_01_v3.jpg" alt="マテリアル・ナイン 学術論文01" class="book-cover">
             <span class="zoom-hint-badge">原寸大 ↗</span>
@@ -918,16 +907,16 @@
 
       <!-- 論文02 -->
       <div class="book-card split-card">
-        <a href="material_nine_paper_02_v3.jpg" target="_blank" rel="noopener noreferrer" class="split-link-area">
+        <a href="material_nine_paper_02_v3.jpg" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;" class="split-link-area">
           <div class="book-cover-wrap" style="background: #fff;">
             <img src="material_nine_paper_02_v3.jpg" alt="マテリアル・ナイン 学術論文02" class="book-cover">
             <span class="zoom-hint-badge">原寸大 ↗</span>
           </div>
         </a>
-        <div class="split-body-static">
+        <a href="https://towish.booth.pm/items/9403099" target="_blank" rel="noopener noreferrer" class="split-body-link">
           <div class="book-footer">
             <span class="book-vol">PAPER 02</span>
-            <span class="book-paid-tag">有料版同梱予定</span>
+            <span class="book-paid-tag">BOOTH有料版同梱→</span>
           </div>
           <div class="paper-title-box">
             <div class="paper-level">解読難度★★★★☆</div>
@@ -941,21 +930,21 @@
               <li>秩序変数2乗則のブリッジ方程式＆ポテンシャル井戸空間減衰モデル（大気エーテル密度のガウス型空間枯渇プロファイル）</li>
             </ul>
           </div>
-        </div>
+        </a>
       </div>
 
       <!-- 論文03 -->
       <div class="book-card split-card">
-        <a href="material_nine_paper_03_v1.jpg" target="_blank" rel="noopener noreferrer" class="split-link-area">
+        <a href="material_nine_paper_03_v1.jpg" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;" class="split-link-area">
           <div class="book-cover-wrap" style="background: #fff;">
             <img src="material_nine_paper_03_v1.jpg" alt="マテリアル・ナイン 学術論文03" class="book-cover">
             <span class="zoom-hint-badge">原寸大 ↗</span>
           </div>
         </a>
-        <div class="split-body-static">
+        <a href="https://towish.booth.pm/items/9403099" target="_blank" rel="noopener noreferrer" class="split-body-link">
           <div class="book-footer">
             <span class="book-vol">PAPER 03</span>
-            <span class="book-paid-tag">有料版同梱予定</span>
+            <span class="book-paid-tag">BOOTH有料版同梱→</span>
           </div>
           <div class="paper-title-box">
             <div class="paper-level">解読難度★★★☆☆</div>
@@ -969,21 +958,21 @@
               <li>ベルヌーイの定理・運動量保存則に基づく圧縮収束モデル</li>
             </ul>
           </div>
-        </div>
+        </a>
       </div>
 
       <!-- 論文04 -->
       <div class="book-card split-card">
-        <a href="material_nine_paper_04_v4.jpg" target="_blank" rel="noopener noreferrer" class="split-link-area">
+        <a href="material_nine_paper_04_v4.jpg" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;" class="split-link-area">
           <div class="book-cover-wrap" style="background: #fff;">
             <img src="material_nine_paper_04_v4.jpg" alt="マテリアル・ナイン 学術論文04" class="book-cover">
             <span class="zoom-hint-badge">原寸大 ↗</span>
           </div>
         </a>
-        <div class="split-body-static">
+        <a href="https://towish.booth.pm/items/9403099" target="_blank" rel="noopener noreferrer" class="split-body-link">
           <div class="book-footer">
             <span class="book-vol">PAPER 04</span>
-            <span class="book-paid-tag">有料版同梱予定</span>
+            <span class="book-paid-tag">BOOTH有料版同梱→</span>
           </div>
           <div class="paper-title-box">
             <div class="paper-level">解読難度★★★★☆</div>
@@ -997,7 +986,7 @@
               <li>ローレンツ力＆磁気双極子勾配力による磁場反転推進理論</li>
             </ul>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   </section>
@@ -1011,7 +1000,7 @@
     <div class="blueprints-grid">
       <!-- MN-J02 -->
       <div class="book-card split-card">
-        <a href="MN-J02.jpeg" target="_blank" rel="noopener noreferrer" class="split-link-area">
+        <a href="MN-J02.jpeg" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;" class="split-link-area">
           <div class="blueprint-cover-wrap">
             <img src="MN-J02.jpeg" alt="対象術位相反転ジャミングユニット「バタフライ」" class="blueprint-cover">
             <span class="zoom-hint-badge">原寸大 ↗</span>
@@ -1080,6 +1069,36 @@
     s.style.opacity = (0.2 + Math.random() * 0.4).toString();
     s.style.fontSize = (9 + Math.random() * 5) + 'px';
     bg.appendChild(s);
+  }
+
+  /* 学術論文カードの「タイトル枠」と「理論・物理モデル枠」の高さを同じ行ごとに完全一致させる */
+  function alignPaperCards() {
+    const grid = document.querySelector('.papers-grid');
+    if (!grid) return;
+    const titleBoxes = Array.from(grid.querySelectorAll('.paper-title-box'));
+    const theoryBoxes = Array.from(grid.querySelectorAll('.paper-theory-box'));
+
+    titleBoxes.forEach(box => box.style.minHeight = '');
+    theoryBoxes.forEach(box => box.style.minHeight = '');
+
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    if (cols <= 1) return;
+
+    for (let i = 0; i < titleBoxes.length; i += cols) {
+      const rowTitles = titleBoxes.slice(i, i + cols);
+      const maxTitleH = Math.max(...rowTitles.map(b => b.getBoundingClientRect().height));
+      rowTitles.forEach(b => b.style.minHeight = Math.ceil(maxTitleH) + 'px');
+
+      const rowTheories = theoryBoxes.slice(i, i + cols);
+      const maxTheoryH = Math.max(...rowTheories.map(b => b.getBoundingClientRect().height));
+      rowTheories.forEach(b => b.style.minHeight = Math.ceil(maxTheoryH) + 'px');
+    }
+  }
+
+  window.addEventListener('load', alignPaperCards);
+  window.addEventListener('resize', alignPaperCards);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(alignPaperCards);
   }
 </script>
 </body>
