@@ -321,6 +321,13 @@
     text-decoration: none;
     color: inherit;
   }
+  .split-body-static {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    cursor: default;
+  }
+  a.book-card:hover .book-paid-tag,
   .split-body-link:hover .book-paid-tag,
   .split-body-link:hover .book-link-tag {
     color: #fff;
@@ -378,6 +385,7 @@
     transition: transform 0.4s ease, opacity 0.3s ease;
   }
   a.book-card:hover .book-cover,
+  a.book-card:hover .blueprint-cover,
   .split-link-area:hover .book-cover,
   .split-link-area:hover .blueprint-cover {
     transform: scale(1.03);
@@ -462,6 +470,13 @@
     letter-spacing: 0.5px;
     white-space: nowrap;
     transition: color 0.2s ease;
+  }
+  .book-planned-tag {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
   }
   .book-title {
     padding: 12px 14px 16px;
@@ -601,7 +616,7 @@
     .book-footer-stacked, .books-grid-5 .book-footer-stacked { padding: 8px 10px; gap: 5px; }
     .status-badge { font-size: 9px; padding: 1px 5px; letter-spacing: 0.5px; }
     .book-vol, .books-grid-5 .book-vol { font-size: 9.5px; letter-spacing: 0.5px; }
-    .book-link-tag, .book-paid-tag { font-size: 8.5px; letter-spacing: 0; }
+    .book-link-tag, .book-paid-tag, .book-planned-tag { font-size: 8.5px; letter-spacing: 0; }
     .book-title, .books-grid-5 .book-title { padding: 10px 10px 14px; font-size: 11px; line-height: 1.65; }
     .paper-title-box { padding: 10px 10px 12px; font-size: 11px; line-height: 1.65; }
     .paper-level { font-size: 10px; }
@@ -941,10 +956,10 @@
             <span class="zoom-hint-badge">原寸大 ↗</span>
           </div>
         </a>
-        <a href="https://towish.booth.pm/items/9403099" target="_blank" rel="noopener noreferrer" class="split-body-link">
+        <div class="split-body-static">
           <div class="book-footer">
             <span class="book-vol">PAPER 03</span>
-            <span class="book-paid-tag">BOOTH有料版同梱→</span>
+            <span class="book-planned-tag">有料版同梱予定</span>
           </div>
           <div class="paper-title-box">
             <div class="paper-level">解読難度★★★☆☆</div>
@@ -958,7 +973,7 @@
               <li>ベルヌーイの定理・運動量保存則に基づく圧縮収束モデル</li>
             </ul>
           </div>
-        </a>
+        </div>
       </div>
 
       <!-- 論文04 -->
@@ -1014,6 +1029,42 @@
           <div class="book-title">対象術位相反転ジャミングユニット「バタフライ」</div>
         </a>
       </div>
+
+      <!-- MN-T01 -->
+      <a href="https://towish.booth.pm/items/9403099" target="_blank" rel="noopener noreferrer" class="book-card">
+        <div class="blueprint-cover-wrap">
+          <img src="MN-T01_confidential.jpeg" alt="超多孔質・高効率熱交換ユニット「ヒートシンクフォーム」" class="blueprint-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">MN-T01</span>
+          <span class="book-paid-tag">BOOTH有料版同梱→</span>
+        </div>
+        <div class="book-title">超多孔質・高効率熱交換ユニット「ヒートシンクフォーム」</div>
+      </a>
+
+      <!-- MN-C01 -->
+      <a href="https://towish.booth.pm/items/9403099" target="_blank" rel="noopener noreferrer" class="book-card">
+        <div class="blueprint-cover-wrap">
+          <img src="MN-C01_confidential.jpeg" alt="マナ誘起型・活性金属複合粉体爆薬「パウダーボム」" class="blueprint-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">MN-C01</span>
+          <span class="book-paid-tag">BOOTH有料版同梱→</span>
+        </div>
+        <div class="book-title">マナ誘起型・活性金属複合粉体爆薬「パウダーボム」</div>
+      </a>
+
+      <!-- MN-A01 -->
+      <a href="https://towish.booth.pm/items/9403099" target="_blank" rel="noopener noreferrer" class="book-card">
+        <div class="blueprint-cover-wrap">
+          <img src="MN-A01_confidential.jpeg" alt="電子捕獲型対雷撃・高電位吸収ナイフ「アブソープション」" class="blueprint-cover">
+        </div>
+        <div class="book-footer">
+          <span class="book-vol">MN-A01</span>
+          <span class="book-paid-tag">BOOTH有料版同梱→</span>
+        </div>
+        <div class="book-title">電子捕獲型対雷撃・高電位吸収ナイフ「アブソープション」</div>
+      </a>
     </div>
   </section>
 
