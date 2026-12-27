@@ -2,6 +2,41 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0VRKG7XFC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0VRKG7XFC');
+
+  // BOOTH・pixiv・原寸大画像・問い合わせフォームのクリックを自動計測
+  document.addEventListener('click', function(e) {
+    const a = e.target.closest('a');
+    if (!a || !a.href) return;
+    const url = a.href;
+    let label = '';
+
+    if (url.includes('booth.pm')) {
+      label = 'BOOTHリンク';
+    } else if (url.includes('pixiv.net')) {
+      label = 'PIXIVリンク';
+    } else if (url.includes('docs.google.com/forms')) {
+      label = '問い合わせフォーム';
+    } else if (url.match(/\.(jpg|jpeg|png)$/i)) {
+      label = '原寸大画像';
+    } else {
+      return;
+    }
+
+    const text = (a.innerText || a.querySelector('img')?.alt || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+    gtag('event', 'outbound_detail_click', {
+      click_category: label,
+      click_label: text || url,
+      link_url: url
+    });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>チタン工房｜『マテリアル・ナイン』公式サイト（とよぽん）</title>
 <meta name="description" content="サークル『チタン工房』（著者：とよぽん）の公式サイト。金属精錬と材料工学の知識で異世界の魔術を解き明かすハード・サイエンスファンタジー小説『マテリアル・ナイン』の本編・外伝・学術論文・設計図面を公開中。">
